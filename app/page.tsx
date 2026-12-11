@@ -14,7 +14,7 @@ const EXPERIENCE: ExperienceItem[] = [
     note: "YC P26",
     period: "2026 — Present",
     topics:
-      "Greenfield research in agent evals, benchmarks, and self-improving agents.",
+      "Agent sandboxes, evals, benchmarks, and greenfield research.",
   },
   {
     company: "Google",
