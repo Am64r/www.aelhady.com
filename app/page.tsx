@@ -75,12 +75,7 @@ export default function HomePage() {
           <HeaderLinks links={LINKS} />
         </header>
 
-        <div
-          aria-hidden="true"
-          className="my-10 h-px w-full bg-[#eae6de] dark:bg-[#23221f]"
-        />
-
-        <section aria-labelledby="work-heading" className="space-y-6">
+        <section aria-labelledby="work-heading" className="mt-14 space-y-6">
           <h2
             id="work-heading"
             className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#8a857c] dark:text-[#7a766e]"
