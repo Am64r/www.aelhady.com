@@ -47,6 +47,8 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
+next-env.d.ts
+AGENTS.md
 
 # Optional npm cache directory
 .npm
