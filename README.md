@@ -1,5 +1,3 @@
-Amr Elhady's personal portfolio website
+# theamrelhady.com
 
-Check it out at:
-
-www.aelhady.com
+Personal site for Amr Elhady built with Next.js and Tailwind CSS.
