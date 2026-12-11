@@ -39,6 +39,15 @@ function sanitizeLine(value: unknown, maxLength: number): string {
   return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLength);
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: NextRequest) {
   let body: unknown;
   try {
@@ -102,19 +111,42 @@ export async function POST(request: NextRequest) {
   const fromAddress =
     process.env.RESEND_FROM?.trim() || "Amr Elhady <hi@theamrelhady.com>";
 
+  const firstName = name.split(/\s+/)[0] || name;
   const subject = company
-    ? `Resume request from ${name} (${company})`
-    : `Resume request from ${name}`;
+    ? `Resume request: ${name} (${company})`
+    : `Resume request: ${name}`;
 
-  const lines = [
-    "Someone requested your resume on theamrelhady.com.",
+  const draftSubject = "Amr Elhady — Resume";
+  const draftBody = `Hi ${firstName},\n\nThanks for reaching out — attached is my resume.\n\nBest,\nAmr`;
+  const mailtoHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(draftSubject)}&body=${encodeURIComponent(draftBody)}`;
+
+  const text = [
+    "New resume request on theamrelhady.com",
     "",
     `Name: ${name}`,
     ...(company ? [`Company: ${company}`] : []),
     `Email: ${email}`,
     "",
-    "Hit reply to send your resume directly.",
-  ];
+    `Send resume: ${mailtoHref}`,
+  ].join("\n");
+
+  const safeName = escapeHtml(name);
+  const safeFirstName = escapeHtml(firstName);
+  const safeCompany = escapeHtml(company);
+  const safeEmail = escapeHtml(email);
+  const safeMailtoHref = escapeHtml(mailtoHref);
+
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#171614;max-width:480px;line-height:1.6;font-size:14px;">
+      <p style="margin:0 0 16px;color:#5e5a53;">New resume request from <strong>theamrelhady.com</strong></p>
+      <table style="border-collapse:collapse;margin:0 0 20px;font-size:14px;">
+        <tr><td style="padding:2px 14px 2px 0;color:#8a857c;">Name</td><td style="padding:2px 0;">${safeName}</td></tr>
+        ${company ? `<tr><td style="padding:2px 14px 2px 0;color:#8a857c;">Company</td><td style="padding:2px 0;">${safeCompany}</td></tr>` : ""}
+        <tr><td style="padding:2px 14px 2px 0;color:#8a857c;">Email</td><td style="padding:2px 0;">${safeEmail}</td></tr>
+      </table>
+      <a href="${safeMailtoHref}" style="display:inline-block;background:#171614;color:#faf9f6;text-decoration:none;padding:9px 16px;border-radius:6px;font-size:13.5px;font-weight:500;">Send resume to ${safeFirstName}</a>
+    </div>
+  `.trim();
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -126,9 +158,9 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         from: fromAddress,
         to: [notifyTo],
-        reply_to: email,
         subject,
-        text: lines.join("\n"),
+        text,
+        html,
       }),
     });
 
