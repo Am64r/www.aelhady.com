@@ -121,7 +121,7 @@ export function HeaderLinks({ links }: HeaderLinksProps) {
           {status === "sent" ? (
             <div className="flex items-center justify-between gap-4">
               <p className="text-[13.5px] text-[#35332e] dark:text-[#d5d1c8]">
-                Got it, I&apos;ll email my resume over shortly.
+                Sent! I&apos;ll email it over soon.
               </p>
               <button
                 type="button"
@@ -134,7 +134,7 @@ export function HeaderLinks({ links }: HeaderLinksProps) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-2.5">
               <p className="text-[13px] text-[#5e5a53] dark:text-[#9c978e]">
-                Leave your details and I&apos;ll send my resume over.
+                Drop your email and I&apos;ll send it over.
               </p>
 
               <input
