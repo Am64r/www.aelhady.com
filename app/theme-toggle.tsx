@@ -2,13 +2,36 @@
 
 export function ThemeToggle() {
   const toggle = () => {
-    const nextDark = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", nextDark);
-    try {
-      window.localStorage.setItem("theme", nextDark ? "dark" : "light");
-    } catch {
+    const root = document.documentElement;
+
+    const apply = () => {
+      const nextDark = !root.classList.contains("dark");
+      root.classList.toggle("dark", nextDark);
+      try {
+        window.localStorage.setItem("theme", nextDark ? "dark" : "light");
+      } catch {
+        return;
+      }
+    };
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    root.classList.add("theme-switching");
+
+    if (!reducedMotion && typeof document.startViewTransition === "function") {
+      const transition = document.startViewTransition(apply);
+      transition.finished.finally(() => {
+        root.classList.remove("theme-switching");
+      });
       return;
     }
+
+    apply();
+    window.requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
   };
 
   return (

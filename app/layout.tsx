@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="font-sans antialiased transition-colors duration-200 selection:bg-[#171614]/10 dark:selection:bg-[#eceae4]/15">
+      <body className="font-sans antialiased selection:bg-[#171614]/10 dark:selection:bg-[#eceae4]/15">
         {children}
       </body>
     </html>

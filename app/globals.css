@@ -3,18 +3,33 @@
 @tailwind utilities;
 
 @layer base {
-  html,
-  body {
+  html {
     min-height: 100%;
     color-scheme: light;
     background-color: #faf9f6;
     color: #171614;
   }
 
-  html.dark,
-  html.dark body {
+  html.dark {
     color-scheme: dark;
     background-color: #111110;
     color: #eceae4;
   }
+
+  body {
+    min-height: 100dvh;
+    background-color: transparent;
+  }
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
