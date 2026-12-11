@@ -121,7 +121,7 @@ export function HeaderLinks({ links }: HeaderLinksProps) {
           {status === "sent" ? (
             <div className="flex items-center justify-between gap-4">
               <p className="text-[13.5px] text-[#35332e] dark:text-[#d5d1c8]">
-                Got it — I&apos;ll email my resume over shortly.
+                Got it, I&apos;ll email my resume over shortly.
               </p>
               <button
                 type="button"

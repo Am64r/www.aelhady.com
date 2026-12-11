@@ -116,8 +116,8 @@ export async function POST(request: NextRequest) {
     ? `Resume request: ${name} (${company})`
     : `Resume request: ${name}`;
 
-  const draftSubject = "Amr Elhady — Resume";
-  const draftBody = `Hi ${firstName},\n\nThanks for reaching out — attached is my resume.\n\nBest,\nAmr`;
+  const draftSubject = "Amr Elhady Resume";
+  const draftBody = `Hi ${firstName},\n\nThanks for reaching out! I've attached my resume below. Let me know if you'd like to chat.\n\nBest,\nAmr`;
   const mailtoHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(draftSubject)}&body=${encodeURIComponent(draftBody)}`;
 
   const text = [
